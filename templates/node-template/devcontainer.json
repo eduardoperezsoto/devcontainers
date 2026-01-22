@@ -1,0 +1,43 @@
+{
+  "name": "Node.js Template",
+  // Usamos la imagen oficial de Microsoft para Node.js
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+
+  // Características adicionales
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  // Configuraciones específicas para VS Code
+  "customizations": {
+    "vscode": {
+      // Ajustes del editor dentro del contenedor
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        }
+      },
+      // Extensiones que se instalarán automáticamente
+      "extensions": [
+        "dbaeumer.vscode-eslint",      // Linter
+        "esbenp.prettier-vscode"       // Formateador
+      ]
+    }
+  },
+
+  // Puertos que se expondrán automáticamente (común para Express/NestJS/React)
+  "forwardPorts": [3000],
+
+  // Comando que se ejecuta una vez creado el contenedor
+  "postCreateCommand": "if [ -f package-lock.json ]; then npm ci; else npm install; fi",
+
+  // Usuario no-root para mejorar la seguridad (viene configurado en la imagen)
+  "remoteUser": "node"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Python Template",
+  // Usamos la imagen oficial de Microsoft para Python
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+
+  // Características adicionales
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  // Configuraciones específicas para VS Code
+  "customizations": {
+    "vscode": {
+      // Ajustes del editor dentro del contenedor
+      "settings": {
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        },
+      },
+      // Extensiones que se instalarán automáticamente
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "ms-python.black-formatter"
+      ]
+    }
+  },
+
+  // Variables de entorno
+  "containerEnv": {
+    "PYTHONUNBUFFERED": "1"
+  },
+
+  // Comando que se ejecuta una vez creado el contenedor
+  "postCreateCommand": "pip install --upgrade pip && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi",
+
+  // Usamos el usuario 'vscode' (no-root) por seguridad
+  "remoteUser": "vscode"
+}
